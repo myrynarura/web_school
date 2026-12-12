@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход — Электронный дневник</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-box card">
+  <h1>Вход в дневник</h1>
+  <form onsubmit="return doLogin(event)">
+    <div class="row"><label>Логин<input id="login" autocomplete="username"></label></div>
+    <div class="row"><label>Пароль<input id="pass" type="password" autocomplete="current-password"></label></div>
+    <button class="btn" style="width:100%">Войти</button>
+    <p class="error" id="err"></p>
+  </form>
+  <p class="muted">Демо: student/1234 · teacher/1234</p>
+</div>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
