@@ -1,32 +1,47 @@
 *{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#f2f5f9;color:#1f2937;min-height:100vh}
+
+/* ===== Шапка ===== */
 .topbar{display:flex;align-items:center;gap:24px;padding:14px 28px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);position:sticky;top:0;z-index:10;flex-wrap:wrap}
-.brand{font-weight:700;font-size:18px;color:#2563eb}
+.brand{font-weight:700;font-size:18px;color:#2563eb;white-space:nowrap}
 .topbar nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
 .topbar nav a{padding:8px 14px;border-radius:8px;text-decoration:none;color:#374151}
 .topbar nav a.active,.topbar nav a:hover{background:#eff6ff;color:#2563eb}
 .user{display:flex;align-items:center;gap:10px;font-size:14px}
+.user span{white-space:nowrap}
 .user button{background:#e5e7eb;border:none;padding:7px 12px;border-radius:8px;cursor:pointer}
+
 main{max-width:1100px;margin:28px auto;padding:0 20px}
 .card{background:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:20px}
 h1{font-size:24px;margin-bottom:6px}
 h2{font-size:18px;margin-bottom:12px}
 .muted{color:#6b7280;font-size:14px}
+
+/* ===== Плитки статистики ===== */
 .stats{display:flex;gap:16px;flex-wrap:wrap}
 .stat{flex:1;min-width:180px;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
 .stat b{font-size:28px;color:#2563eb;display:block;margin-top:4px}
+
 .btn{background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
 .btn:hover{background:#1d4ed8}
 .btn.gray{background:#e5e7eb;color:#374151}
-input,select,textarea{padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;width:100%;font-family:inherit}
+
+input,select,textarea{padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;width:100%;font-family:inherit}
 form .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 form .row>label{flex:1;min-width:150px;font-size:13px;color:#4b5563}
+
+/* ===== Таблицы: на телефоне — горизонтальная прокрутка ===== */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse}
 th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #e5e7eb;font-size:14px}
-th{background:#f9fafb;color:#6b7280;font-size:12px;text-transform:uppercase}
+th{background:#f9fafb;color:#6b7280;font-size:12px;text-transform:uppercase;white-space:nowrap}
+
 .grade{display:inline-block;min-width:26px;text-align:center;padding:2px 6px;border-radius:6px;font-weight:700;color:#fff}
 .g5{background:#16a34a}.g4{background:#2563eb}.g3{background:#d97706}.g2,.g1{background:#dc2626}
 .tag{font-size:12px;color:#6b7280}
+
+/* ===== Дневник ===== */
 .diary-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .day-col{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
 .day-col h3{text-align:center;font-size:14px;color:#4b5563;margin-bottom:10px}
@@ -34,11 +49,41 @@ th{background:#f9fafb;color:#6b7280;font-size:12px;text-transform:uppercase}
 .hw-flag{color:#d97706;font-size:12px;font-weight:600;margin-top:4px}
 .overdue{color:#dc2626;font-weight:600}
 .hw-item{padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
+
+/* ===== Сообщения ===== */
 .msg{max-width:70%;padding:10px 14px;border-radius:14px;margin-bottom:8px;font-size:14px;clear:both}
 .msg.me{background:#2563eb;color:#fff;margin-left:auto}
 .msg.them{background:#e5e7eb}
 .msg .time{font-size:11px;opacity:.7;display:block;margin-top:4px}
 .error{color:#dc2626;font-size:14px;margin-top:8px}
-.login-box{max-width:380px;margin:80px auto}
+.login-box{max-width:380px;margin:80px auto 20px}
 .news-item{padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
-@media(max-width:800px){.diary-grid{grid-template-columns:1fr}}
+
+/* ===== Планшет ===== */
+@media (max-width:900px){
+  .diary-grid{grid-template-columns:repeat(2,1fr)}
+  .topbar{padding:12px 16px;gap:12px}
+  main{margin:20px auto}
+}
+
+/* ===== Телефон ===== */
+@media (max-width:600px){
+  .topbar{padding:10px 12px;gap:8px}
+  .topbar nav{order:3;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:4px;flex-wrap:nowrap;padding-bottom:2px}
+  .topbar nav a{padding:7px 11px;font-size:13px;white-space:nowrap}
+  .user span{display:none}           /* имя скрываем, кнопка «Выйти» остаётся */
+  .brand{font-size:15px}
+  main{padding:0 10px;margin:14px auto}
+  .card{padding:14px;border-radius:10px}
+  .stats{gap:10px}
+  .stat{min-width:calc(50% - 5px);padding:12px 14px}
+  .stat b{font-size:22px}
+  .diary-grid{grid-template-columns:1fr}
+  .login-box{margin-top:24px;padding:18px}
+  h1{font-size:20px}
+  .msg{max-width:85%}
+  form .row>label{min-width:100%}    /* поля формы — в один столбец */
+  table{font-size:13px}
+  th,td{padding:7px 8px}
+  .user button{padding:7px 10px}
+}
